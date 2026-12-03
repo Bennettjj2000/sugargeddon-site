@@ -1,0 +1,966 @@
+<!doctype html>
+<!--
+  SUGARGEDDON one-page site. Static HTML/CSS/JS, no build step.
+
+  WHEN THE STEAM PAGE GOES LIVE:
+  search this file for STEAM_URL (one line, in the script at the bottom) and paste
+  the store link between the quotes. Every "Steam page coming soon" label on the
+  page then becomes a "Wishlist on Steam" button automatically.
+
+  Optimised image copies live in assets/opt/ (the originals in assets/ are untouched).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sugargeddon | A 3D physics survivors-like for Windows, coming to Steam</title>
+<meta name="description" content="You are a jawbreaker. No weapons: damage is mass times speed. Smash gummy hordes and candy towns in Sugargeddon, a 3D physics survivors-like by Bennett Studios, coming to Steam. Made with AI.">
+<link rel="canonical" href="https://sugargeddon.com/">
+<meta name="theme-color" content="#160d2b">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="Sugargeddon">
+<meta property="og:title" content="Sugargeddon">
+<meta property="og:description" content="You are the weapon. A 3D physics survivors-like where damage is mass times speed. Coming to Steam. Made with AI by Bennett Studios.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sugargeddon.com/">
+<meta property="og:image" content="https://sugargeddon.com/assets/hero.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1018">
+<meta property="og:image:alt" content="Sugargeddon key art: a giant swirled jawbreaker smashes into a candy street, scattering angry gummy bears.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sugargeddon">
+<meta name="twitter:title" content="Sugargeddon">
+<meta name="twitter:description" content="You are the weapon. A 3D physics survivors-like where damage is mass times speed. Coming to Steam. Made with AI by Bennett Studios.">
+<meta name="twitter:image" content="https://sugargeddon.com/assets/hero.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/opt/icon-32.png">
+<link rel="icon" type="image/jpeg" href="assets/icon.jpg">
+<link rel="apple-touch-icon" href="assets/opt/icon-180.png">
+<link rel="preload" as="image" type="image/webp" href="assets/opt/hero-mobile.webp" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/opt/hero-1600.webp 1600w, assets/opt/hero-2400.webp 2400w" imagesizes="100vw" media="(min-width:701px)" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Luckiest+Guy&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Sugargeddon",
+  "url": "https://sugargeddon.com/",
+  "image": "https://sugargeddon.com/assets/hero.jpg",
+  "description": "A 3D physics survivors-like where you are a jawbreaker and damage is mass times speed. Made with AI, with Bennett Studios as creative director.",
+  "genre": "3D physics survivors-like",
+  "gamePlatform": "PC",
+  "operatingSystem": "Windows",
+  "author": { "@type": "Organization", "name": "Bennett Studios" },
+  "publisher": { "@type": "Organization", "name": "Bennett Studios" }
+}
+</script>
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --bg:#160d2b; --bg2:#1f1139; --bg3:#2a1a4d; --bg-deep:#0f0820;
+  --ink:#fff7ea; --muted:#cfc1ea; --dark:#1a0f2e;
+  --red:#ff3b4e; --yellow:#ffd23f; --teal:#19c5b8; --pink:#ff5aa8;
+  --display:'Luckiest Guy','Arial Black',Impact,system-ui,sans-serif;
+  --hand:'Gochi Hand','Comic Sans MS','Segoe Print',cursive;
+  --body:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --wrap:1180px; --pad:clamp(18px,5vw,40px); --nav-h:64px;
+  --stripe:repeating-linear-gradient(135deg,var(--red) 0 16px,var(--ink) 16px 32px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav-h) + 18px);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:500;font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:var(--yellow)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+::selection{background:var(--pink);color:#1a0f2e}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px;box-shadow:0 0 0 7px rgba(11,6,24,.85)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:calc(var(--wrap) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--yellow);color:var(--dark);font-weight:800;padding:12px 18px;border:3px solid #000;border-radius:12px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:15px 26px 11px;border-radius:16px;border:3px solid #000;box-shadow:0 6px 0 #000;font:400 19px/1.05 var(--display);letter-spacing:.035em;text-decoration:none;text-align:center;cursor:pointer;transition:transform .14s var(--ease),box-shadow .14s var(--ease),filter .14s}
+.btn svg{flex:none;width:20px;height:20px;margin-top:-4px;fill:currentColor}
+a.btn:hover,button.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #000;filter:brightness(1.06)}
+a.btn:active,button.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #000}
+.btn-primary{background:var(--yellow);color:var(--dark)}
+.btn-teal{background:var(--teal);color:#06231f}
+.btn-pink{background:var(--pink);color:var(--dark)}
+.btn-soon{background:rgba(42,26,77,.92);color:#e9defb;border:3px dashed #a895d6;box-shadow:none;cursor:default}
+.btn-soon svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn .meta{display:block;font:700 12.5px/1.2 var(--body);letter-spacing:.02em;opacity:.85;margin-top:3px}
+.btn-stack{flex-direction:column;gap:0;padding-top:13px;padding-bottom:9px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:40}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(22,13,43,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:3px solid #000;opacity:0;transition:opacity .25s}
+.nav.scrolled::before,.nav.open::before{opacity:1}
+.nav-in{max-width:1320px;margin:0 auto;height:var(--nav-h);padding:0 14px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:block;flex:none;border-radius:10px;transition:transform .2s var(--ease)}
+.brand:hover{transform:rotate(-2deg) scale(1.04)}
+.brand img{height:44px;width:auto;filter:drop-shadow(0 3px 0 rgba(0,0,0,.55))}
+.nav-toggle{flex:none;display:inline-flex;align-items:center;gap:9px;height:44px;padding:4px 14px 0;border:3px solid #000;border-radius:14px;background:var(--yellow);color:var(--dark);box-shadow:0 4px 0 #000;font:400 16px/1 var(--display);letter-spacing:.04em;cursor:pointer}
+.nav-toggle .bars{position:relative;width:18px;height:14px;margin-top:-4px}
+.nav-toggle .bars i{position:absolute;left:0;right:0;height:3px;border-radius:2px;background:currentColor;transition:transform .2s var(--ease),opacity .2s}
+.nav-toggle .bars i:nth-child(1){top:0}.nav-toggle .bars i:nth-child(2){top:5.5px}.nav-toggle .bars i:nth-child(3){top:11px}
+.nav.open .bars i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.nav.open .bars i:nth-child(2){opacity:0}
+.nav.open .bars i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.nav-menu a{color:var(--ink);text-decoration:none}
+.nav-steam{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px 4px;border-radius:12px;font:400 14px/1.1 var(--display);letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+span.nav-steam{background:rgba(42,26,77,.92);color:#e9defb;border:2px dashed #a895d6}
+a.nav-steam{background:var(--yellow);color:var(--dark);border:3px solid #000;box-shadow:0 3px 0 #000}
+@media (max-width:859px){
+  .js .nav-menu{position:absolute;top:calc(100% + 8px);left:12px;right:12px;display:none;padding:10px;background:var(--bg3);border:3px solid #000;border-radius:20px;box-shadow:0 8px 0 #000}
+  .js .nav.open .nav-menu{display:block;animation:drop .22s var(--ease)}
+  .js .nav-menu a:not(.nav-steam){display:block;padding:15px 16px 9px;border-radius:12px;font:400 23px/1 var(--display);letter-spacing:.03em}
+  .js .nav-menu a:not(.nav-steam):hover,.js .nav-menu a[aria-current]{background:rgba(255,255,255,.08);color:var(--yellow)}
+  .js .nav-steam{display:flex;justify-content:center;margin:8px 6px 6px}
+  /* no JS: plain wrapping row of links */
+  html:not(.js) .nav::before{opacity:1}
+  html:not(.js) .nav-toggle,html:not(.js) .nav-steam{display:none}
+  html:not(.js) .nav-menu ul{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 12px;font-weight:800;font-size:13px}
+}
+@media (min-width:860px){
+  .nav-in{padding:0 22px}
+  .nav-toggle{display:none}
+  .nav-menu{display:flex;align-items:center;gap:26px}
+  .nav-menu ul{display:flex;gap:6px}
+  .nav-menu ul a{position:relative;display:block;padding:10px 12px;font-weight:800;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+  .nav-menu ul a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:4px;border-radius:3px;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .nav-menu ul a:hover::after,.nav-menu ul a[aria-current]::after{transform:scaleX(1)}
+  .nav-menu ul a[aria-current]{color:var(--yellow)}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;--art-h:min(52vh,105vw);--overlap:60px;padding-bottom:26px}
+@supports (height:1svh){.hero{--art-h:min(52svh,105vw)}}
+.hero-art{display:block;position:absolute;inset:0 0 auto;height:var(--art-h);z-index:-2;overflow:hidden;-webkit-mask-image:linear-gradient(#000 66%,transparent);mask-image:linear-gradient(#000 66%,transparent);animation:artIn 1.3s var(--ease) both}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.04);will-change:transform}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:150px;z-index:-1;background:linear-gradient(rgba(15,8,32,.82),rgba(15,8,32,.45) 45%,transparent);pointer-events:none}
+.hero::after{content:"";position:absolute;left:50%;top:calc(var(--art-h) - 90px);width:min(980px,130vw);height:460px;transform:translateX(-50%);z-index:-1;background:radial-gradient(closest-side,rgba(255,90,168,.2),rgba(255,90,168,0));pointer-events:none}
+.hero-body{padding-top:calc(var(--art-h) - var(--overlap));text-align:center}
+.hero-logo{width:min(600px,90vw);margin:0 auto;animation:pop .8s .12s var(--ease) both}
+.hero-logo img{width:100%;transform:rotate(-2deg);filter:drop-shadow(0 7px 0 rgba(11,6,24,.7)) drop-shadow(0 20px 26px rgba(0,0,0,.5));animation:bob 5.5s 1.2s ease-in-out infinite}
+.hero-tag{margin:14px 0 8px;font:400 clamp(27px,7.5vw,54px)/1 var(--display);letter-spacing:.025em;color:var(--yellow);text-shadow:0 .075em 0 #000,0 .16em .5em rgba(0,0,0,.55);animation:rise .7s .3s var(--ease) both}
+.hero-sub{max-width:760px;margin:0 auto 22px;text-wrap:balance;font-size:clamp(17px,1.55vw,19.5px);color:#f3eaff;animation:rise .7s .4s var(--ease) both}
+.cta-row{display:flex;flex-direction:column;gap:14px;max-width:360px;margin:0 auto;animation:rise .7s .5s var(--ease) both}
+.hero-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;margin-top:18px;font:400 19px/1.3 var(--hand);color:var(--muted);animation:rise .7s .6s var(--ease) both}
+.hero-facts li{display:flex;align-items:center}
+.hero-facts li::before{content:"";width:8px;height:8px;border-radius:50%;margin-right:9px;background:var(--pink)}
+.hero-facts li:nth-child(2)::before{background:var(--yellow)}
+.hero-facts li:nth-child(3)::before{background:var(--teal)}
+@media (min-width:560px){.cta-row{flex-direction:row;justify-content:center;max-width:none}}
+@media (min-width:701px){
+  .hero{--art-h:min(61vh,46vw);--overlap:clamp(90px,11.5vw,168px);padding-bottom:34px}
+  @supports (height:1svh){.hero{--art-h:min(61svh,46vw)}}
+  .hero-art{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .hero-art img{object-position:50% 42%}
+}
+
+/* ---------- marquee ---------- */
+.marquee{margin:18px -3vw 0;transform:rotate(-1.2deg);background:var(--yellow);color:var(--dark);border-block:3px solid #000;box-shadow:0 6px 0 #000;overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:marq 42s linear infinite}
+.marquee ul{display:flex;flex:none;padding:12px 0 7px;font:400 clamp(17px,2.2vw,22px)/1 var(--display);letter-spacing:.04em}
+.marquee li{display:flex;align-items:center;white-space:nowrap}
+.marquee li::after{content:"";width:16px;height:16px;margin:-4px 22px 0;background:var(--red);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+
+/* ---------- sections ---------- */
+.sec{position:relative;padding:clamp(60px,9vw,116px) 0}
+.sec-alt{background:var(--bg2) radial-gradient(circle at 10% 12%,rgba(255,90,168,.1),transparent 36%);}
+.sec-alt::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 92% 88%,rgba(25,197,184,.1),transparent 38%)}
+.sec-alt>.wrap{position:relative;z-index:1}
+.stripe{height:14px;background:var(--stripe);border-block:3px solid #000}
+.eyebrow{display:inline-block;margin-bottom:6px;font:400 clamp(20px,2.4vw,24px)/1 var(--hand);color:var(--teal);transform:rotate(-2deg)}
+h2{font:400 clamp(36px,6.2vw,64px)/.98 var(--display);letter-spacing:.015em;color:var(--yellow);text-shadow:0 .07em 0 #000;text-wrap:balance}
+h2::after{content:"";display:block;width:min(210px,56%);height:14px;margin-top:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 14' preserveAspectRatio='none'%3E%3Cpath d='M4 8C20 2 30 13 48 7S80 2 98 8s32 5 52-2 40-3 66 2' fill='none' stroke='%23ff5aa8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
+.center{text-align:center}
+.center h2::after{margin-inline:auto}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#f1e9ff;max-width:62ch}
+.center .lead{margin-inline:auto}
+
+/* ---------- trailer ---------- */
+.trailer{padding-top:clamp(64px,8vw,104px)}
+.trailer::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 62%,rgba(25,197,184,.13),transparent 55%)}
+.player{position:relative;max-width:1040px;margin:clamp(30px,4vw,46px) auto 0}
+.player::before{content:"";position:absolute;inset:-9px -9px -17px;border:3px solid #000;border-radius:30px;background:var(--stripe);transform:rotate(-1.3deg)}
+.player-frame{position:relative;aspect-ratio:16/9;border:4px solid #000;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 9px 0 #000}
+.player-frame video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.player-poster{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer;border-radius:18px;overflow:hidden}
+html:not(.js) .player-poster{display:none}
+.player-poster img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.player-poster::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(22,13,43,.05) 10%,rgba(22,13,43,.6));transition:opacity .3s}
+.player-poster:hover img,.player-poster:focus-visible img{transform:scale(1.035)}
+.player-poster:focus-visible{outline-offset:-8px}
+.play-badge{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:clamp(70px,12vw,116px);aspect-ratio:1;margin:calc(clamp(70px,12vw,116px)/-2) 0 0 calc(clamp(70px,12vw,116px)/-2);border:4px solid #000;border-radius:50%;background:var(--yellow);color:var(--dark);box-shadow:0 6px 0 #000;transition:transform .2s var(--ease)}
+.play-badge::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid var(--yellow);animation:ring 2.2s ease-out infinite}
+.play-badge svg{width:42%;height:42%;margin-left:8%;fill:currentColor}
+.player-poster:hover .play-badge{transform:scale(1.08) rotate(-4deg)}
+.play-label{position:absolute;left:0;right:0;top:calc(50% + clamp(46px,8vw,76px));z-index:1;font:400 clamp(16px,2.4vw,22px)/1 var(--display);letter-spacing:.05em;color:#fff;text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.7)}
+.player-note{margin-top:34px;text-align:center;font:400 19px/1.3 var(--hand);color:var(--muted)}
+.player-note a{color:var(--yellow)}
+
+/* ---------- about ---------- */
+.about-top{display:grid;gap:34px;align-items:center}
+.about-top .lead{margin-top:20px}
+.formula{display:flex;flex-direction:column;align-items:center;gap:12px;font-family:var(--display);line-height:1}
+.formula-row{display:flex;align-items:center;justify-content:center;gap:12px}
+.f-chip{padding:17px 20px 9px;border:3px solid #000;border-radius:18px;box-shadow:0 6px 0 #000;font-size:clamp(28px,4.4vw,46px);letter-spacing:.03em;color:var(--dark)}
+.f-mass{background:var(--teal);transform:rotate(-4deg)}
+.f-speed{background:var(--pink);transform:rotate(3deg)}
+.f-dmg{background:var(--yellow);transform:rotate(-2deg);font-size:clamp(40px,6.4vw,70px);padding:22px 28px 10px}
+.f-op{font:800 clamp(34px,4.6vw,52px)/1 var(--body);color:var(--ink);text-shadow:0 3px 0 #000}
+.formula-note{font:400 20px/1.2 var(--hand);color:var(--muted);transform:rotate(-2deg);margin-top:6px}
+@media (min-width:900px){.about-top{grid-template-columns:1.2fr .8fr;gap:60px}}
+
+.bento{display:grid;gap:18px;margin-top:clamp(40px,6vw,64px)}
+.card{--accent:var(--teal);display:flex;flex-direction:column;overflow:hidden;background:var(--bg3);border:3px solid #000;border-radius:22px;box-shadow:0 7px 0 #000;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.card:hover{transform:translateY(-4px) rotate(-.35deg);box-shadow:0 11px 0 #000}
+.card:nth-child(even):hover{transform:translateY(-4px) rotate(.35deg)}
+.card-media{aspect-ratio:16/9;overflow:hidden;border-bottom:3px solid #000;background:#000}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .card-media img{transform:scale(1.04)}
+.card-body{padding:20px 22px 22px}
+.card h3{margin-bottom:7px;font:400 clamp(22px,2.3vw,26px)/1.05 var(--display);letter-spacing:.02em;color:var(--accent)}
+.card p{color:var(--muted);font-size:16.5px;line-height:1.55}
+.a-teal{--accent:var(--teal)}.a-yellow{--accent:var(--yellow)}.a-pink{--accent:#ff7fbc}.a-red{--accent:#ff6f7e}
+.worlds{display:grid;gap:12px;padding:0 18px 18px}
+.world{position:relative;aspect-ratio:16/6.5;overflow:hidden;border:3px solid #000;border-radius:16px;background:#000}
+.world img{width:100%;height:100%;object-fit:cover}
+.world::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(11,6,24,.86))}
+.world-n{position:absolute;top:8px;left:8px;z-index:1;display:grid;place-items:center;width:32px;height:32px;padding-top:3px;border:2px solid #000;border-radius:50%;background:var(--ink);color:var(--dark);font:400 17px/1 var(--display)}
+.world-label{position:absolute;left:12px;right:10px;bottom:7px;z-index:1}
+.world-name{display:block;font:400 20px/1.05 var(--display);letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 #000}
+.world-mood{display:block;font:400 18px/1.15 var(--hand);color:var(--yellow)}
+.checks{display:grid;gap:9px;margin-top:14px}
+.checks li{display:flex;align-items:flex-start;gap:11px;font-weight:700;font-size:16px;line-height:1.4;color:var(--ink)}
+.checks li::before{content:"";flex:none;width:23px;height:23px;margin-top:0;border:2px solid #000;border-radius:8px;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23160d2b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+@media (min-width:700px){
+  .bento{grid-template-columns:repeat(6,1fr)}
+  .c-3{grid-column:span 3}
+  .c-6{grid-column:span 6}
+  .worlds{grid-template-columns:repeat(3,1fr)}
+  .world{aspect-ratio:4/3.3}
+  .card-specs .card-body{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px 44px;padding:26px 30px}
+  .card-specs h3{margin:0}
+  .card-specs .checks{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 28px}
+}
+@media (min-width:1000px){
+  .card-worlds{flex-direction:row;align-items:center}
+  .card-worlds .card-body{flex:0 0 31%;padding:26px 8px 26px 26px}
+  .worlds{flex:1;padding:18px}
+}
+
+/* ---------- screenshots ---------- */
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:clamp(30px,4vw,46px)}
+.shot{position:relative}
+.shot:first-child,.shot:last-child{grid-column:span 2}
+.shot a{position:relative;display:block;height:100%;aspect-ratio:16/9;overflow:hidden;border:3px solid #000;border-radius:16px;background:#000;box-shadow:0 5px 0 #000;cursor:zoom-in;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.shot a:hover,.shot a:focus-visible{transform:translateY(-3px);box-shadow:0 8px 0 #000}
+.shot a:hover img,.shot a:focus-visible img{transform:scale(1.04)}
+.shot-cap{position:absolute;inset:auto 0 0;padding:34px 14px 9px;background:linear-gradient(transparent,rgba(11,6,24,.92));font:400 18px/1.2 var(--hand);color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s var(--ease);pointer-events:none}
+.shot-zoom{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:36px;height:36px;border:2px solid #000;border-radius:50%;background:var(--yellow);color:var(--dark);opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s var(--ease);pointer-events:none}
+.shot-zoom svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.shot a:focus-visible .shot-cap,.shot a:focus-visible .shot-zoom{opacity:1;transform:none}
+@media (hover:hover){.shot a:hover .shot-cap,.shot a:hover .shot-zoom{opacity:1;transform:none}}
+.shots-hint{margin-top:22px;text-align:center;font:400 19px/1.3 var(--hand);color:var(--muted)}
+@media (min-width:900px){
+  .shots{grid-template-columns:repeat(6,1fr);gap:16px}
+  .shot,.shot:last-child{grid-column:span 2}
+  .shot:first-child{grid-column:span 4;grid-row:span 2}
+  .shot:first-child a{aspect-ratio:auto}
+  .shot:nth-child(n+7){grid-column:span 3}
+  .shot a{border-radius:18px}
+}
+
+/* ---------- lightbox ---------- */
+html.lb-open{overflow:hidden}
+.lb{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(9,5,20,.96);color:var(--ink);overflow:hidden}
+.lb::backdrop{background:rgba(9,5,20,.7)}
+.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:fade .2s ease-out}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px 18px}
+.lb-count{padding-top:5px;font:400 21px/1 var(--display);letter-spacing:.05em;color:var(--yellow);text-shadow:0 2px 0 #000}
+.lb-btn{flex:none;display:grid;place-items:center;width:52px;height:52px;padding:0;border:3px solid #000;border-radius:50%;background:var(--yellow);color:var(--dark);box-shadow:0 4px 0 #000;cursor:pointer;transition:transform .14s var(--ease),box-shadow .14s}
+.lb-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #000}
+.lb-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.lb-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.lb-close{background:var(--ink)}
+.lb-stage{display:grid;place-items:center;min-height:0;padding:6px 10px;touch-action:pan-y;cursor:zoom-out}
+.lb-stage img{max-width:100%;max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px);width:auto;height:auto;border:3px solid #000;border-radius:14px;background:#000;box-shadow:0 8px 0 #000;cursor:default;opacity:0;transition:opacity .22s ease-out;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.lb-stage img.ready{opacity:1}
+.lb-foot{display:flex;align-items:center;justify-content:center;gap:14px;min-height:92px;padding:10px 14px 18px}
+.lb-cap{flex:1;max-width:56ch;text-align:center;font:400 clamp(18px,2.3vw,23px)/1.25 var(--hand);color:var(--ink)}
+@media (min-width:900px){
+  .lb-stage{padding:6px 104px}
+  .lb-prev,.lb-next{position:absolute;top:50%;margin-top:-30px;width:60px;height:60px}
+  .lb-prev{left:26px}.lb-next{right:26px}
+  .lb-stage img{max-height:calc(100dvh - 190px)}
+  .lb-foot{min-height:80px}
+}
+
+/* ---------- made with AI ---------- */
+.ai{padding-top:clamp(20px,4vw,40px)}
+.ai-panel{position:relative;max-width:900px;margin:0 auto;padding:clamp(34px,5.5vw,60px) clamp(24px,5.5vw,64px) clamp(30px,5vw,54px);background:var(--ink);color:var(--dark);border:3px solid #000;border-radius:12px 28px 14px 26px/26px 14px 28px 12px;box-shadow:0 10px 0 #000;transform:rotate(-.6deg)}
+.ai-panel::before,.ai-panel::after{content:"";position:absolute;top:-17px;width:112px;height:34px;background:rgba(255,210,63,.9);border:2px solid rgba(0,0,0,.75);border-radius:3px}
+.ai-panel::before{left:9%;transform:rotate(-5deg)}
+.ai-panel::after{right:9%;transform:rotate(4deg);background:rgba(25,197,184,.9)}
+.ai-panel .eyebrow{color:#b3122f}
+.ai-panel h2{color:var(--dark);text-shadow:none}
+.ai-panel .lead{margin-top:18px;color:#2a1a4d;font-weight:700;max-width:60ch}
+.ai-panel .lead strong{font-weight:800;background:linear-gradient(transparent 62%,rgba(255,210,63,.75) 62%)}
+
+/* ---------- press ---------- */
+.press-grid{display:grid;gap:40px;align-items:start}
+.press-grid .lead{margin-top:20px}
+.inside{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.inside li{padding:5px 13px 3px;border:2px solid #000;border-radius:999px;background:var(--bg3);font:400 17px/1.3 var(--hand);color:var(--ink)}
+.dl-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.dl-row .btn{flex:1 1 220px}
+@media (min-width:560px){.dl-row .btn{max-width:340px}}
+.facts{background:var(--bg3);border:3px solid #000;border-radius:22px;box-shadow:0 7px 0 #000;padding:24px clamp(18px,3vw,28px) 12px}
+.facts h3{font:400 26px/1 var(--display);letter-spacing:.02em;color:var(--teal);margin-bottom:8px}
+.facts dl>div{display:grid;gap:1px;padding:12px 0;border-top:2px dashed rgba(255,255,255,.16)}
+.facts dt{font:400 18px/1.25 var(--hand);color:#8fe6de}
+.facts dd{font-weight:700;color:var(--ink)}
+.facts dd a{font-weight:800;margin-right:12px}
+@media (min-width:520px){.facts dl>div{grid-template-columns:minmax(150px,40%) 1fr;gap:14px;align-items:baseline}}
+@media (min-width:900px){.press-grid{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
+
+/* ---------- steam / follow ---------- */
+.follow{text-align:center;overflow:hidden}
+.follow::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(255,210,63,.1),transparent 55%)}
+.follow .wrap{position:relative}
+.badge{width:128px;height:128px;margin:0 auto 22px;overflow:hidden;border:4px solid #000;border-radius:50%;box-shadow:0 7px 0 #000;transform:rotate(-8deg)}
+.badge img{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+.follow .lead{margin-top:18px}
+.follow .steam-slot{margin-top:24px}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.social{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 12px;border:3px solid #000;border-radius:16px;background:var(--bg3);color:var(--ink);box-shadow:0 5px 0 #000;font-weight:800;text-decoration:none;transition:transform .14s var(--ease),box-shadow .14s,background .14s}
+.social:hover{transform:translateY(-2px);box-shadow:0 7px 0 #000;background:#35225f}
+.social:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
+.social svg{width:20px;height:20px;fill:currentColor}
+@media (min-width:480px){.socials{gap:12px}.social{gap:10px;padding:10px 20px}}
+
+/* ---------- footer ---------- */
+.footer{background:var(--bg-deep);padding:46px 0 54px;text-align:center;color:var(--muted);font-size:15px}
+.footer-logo{display:inline-block;border-radius:10px}
+.footer-logo img{width:210px;margin:0 auto}
+.footer nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:18px 0 14px}
+.footer nav a{display:block;padding:8px 10px;color:var(--ink);font-weight:800;text-decoration:none}
+.footer nav a:hover{color:var(--yellow);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.footer p{max-width:64ch;margin:0 auto}
+.footer p+p{margin-top:6px}
+
+/* the display face is drawn for capitals, so every use of it is set in caps */
+.btn,.nav-toggle,.nav-steam,.hero-tag,.marquee,h2,.f-chip,.card h3,.world-name,.lb-count,.facts h3,.play-label{text-transform:uppercase}
+@media (max-width:859px){.js .nav-menu a{text-transform:uppercase}}
+.btn .meta{text-transform:none}
+
+/* ---------- motion ---------- */
+@keyframes artIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.82) translateY(18px)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-1.2deg) translateY(-6px)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .js .reveal{opacity:0;transform:translateY(28px)}
+  .js .reveal.in{opacity:1;transform:none;transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:calc(var(--i,0)*85ms)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero-art img{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Sugargeddon, back to top">
+      <picture>
+        <source type="image/webp" srcset="assets/opt/logo-480.webp">
+        <img src="assets/logo_transparent.png" alt="" width="480" height="170">
+      </picture>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu
+    </button>
+    <nav class="nav-menu" id="nav-menu" aria-label="Main">
+      <ul>
+        <li><a href="#trailer">Trailer</a></li>
+        <li><a href="#about">The game</a></li>
+        <li><a href="#screens">Screenshots</a></li>
+        <li><a href="#press">Press</a></li>
+      </ul>
+      <span class="nav-steam" data-steam>Steam page coming soon</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-label="Sugargeddon">
+  <picture class="hero-art">
+    <source media="(max-width:700px)" type="image/webp" srcset="assets/opt/hero-mobile.webp">
+    <source type="image/webp" srcset="assets/opt/hero-1600.webp 1600w, assets/opt/hero-2400.webp 2400w" sizes="100vw">
+    <img src="assets/hero.jpg" width="2400" height="1018" fetchpriority="high" decoding="async"
+         alt="Key art: a giant swirled jawbreaker smashes into a cobbled candy street, sending angry gummy bears flying, while candy corn and marshmallow monsters close in under a full moon.">
+  </picture>
+  <div class="wrap hero-body">
+    <h1 class="hero-logo">
+      <picture>
+        <source type="image/webp" srcset="assets/opt/logo-480.webp 480w, assets/opt/logo-960.webp 960w" sizes="(min-width:680px) 600px, 90vw">
+        <img src="assets/logo_transparent.png" alt="Sugargeddon" width="1280" height="452" fetchpriority="high">
+      </picture>
+    </h1>
+    <p class="hero-tag">You are the weapon</p>
+    <p class="hero-sub">A 3D physics survivors-like. You are a jawbreaker. Damage is mass times speed. Smash gummy hordes and candy towns before the Sugar Crash hits.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#trailer" data-trailer-cta>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.86l13-7.8a1 1 0 0 0 0-1.72l-13-7.8A1 1 0 0 0 7 4.2z"/></svg>
+        Watch the trailer
+      </a>
+      <span class="btn btn-soon" data-steam>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/></svg>
+        Steam page coming soon
+      </span>
+    </div>
+    <ul class="hero-facts" aria-label="At a glance">
+      <li>Windows PC</li>
+      <li>Coming to Steam</li>
+      <li>Made with AI</li>
+    </ul>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <ul>
+        <li>You are the weapon</li><li>Damage = mass &times; speed</li><li>No swords. No guns.</li><li>Smash the gummy horde</li><li>Everything breaks</li><li>Before the Sugar Crash hits</li>
+      </ul>
+      <ul>
+        <li>You are the weapon</li><li>Damage = mass &times; speed</li><li>No swords. No guns.</li><li>Smash the gummy horde</li><li>Everything breaks</li><li>Before the Sugar Crash hits</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec trailer" id="trailer" aria-labelledby="h-trailer">
+  <div class="wrap">
+    <header class="center reveal">
+      <p class="eyebrow">see it roll</p>
+      <h2 id="h-trailer">Watch the trailer</h2>
+    </header>
+    <div class="player reveal">
+      <div class="player-frame" id="player">
+        <button class="player-poster" id="play" type="button" aria-label="Play the Sugargeddon trailer">
+          <picture>
+            <source type="image/webp" srcset="assets/opt/trailer_poster-800.webp 800w, assets/opt/trailer_poster-1280.webp 1280w" sizes="(min-width:1100px) 1040px, 94vw">
+            <img src="assets/trailer_poster.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+          </picture>
+          <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.86l13-7.8a1 1 0 0 0 0-1.72l-13-7.8A1 1 0 0 0 7 4.2z"/></svg></span>
+          <span class="play-label" aria-hidden="true">Play trailer</span>
+        </button>
+        <noscript>
+          <video controls preload="none" playsinline poster="assets/trailer_poster.jpg">
+            <source src="assets/trailer.mp4" type="video/mp4">
+          </video>
+        </noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="sec sec-alt" id="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="about-top">
+      <div class="reveal">
+        <p class="eyebrow">the game</p>
+        <h2 id="h-about">No swords. No guns.</h2>
+        <p class="lead">Sugargeddon is a 3D physics survivors-like. You are a rolling hard candy ball, and every hit is mass times speed. Smash a gummy bear hard enough and it becomes a projectile that bowls over the rest of the horde. Houses, trees and towers break apart under real physics, and smashing things is how you heal.</p>
+      </div>
+      <div class="formula reveal">
+        <span class="sr">Mass times speed equals damage.</span>
+        <div class="formula-row" aria-hidden="true">
+          <span class="f-chip f-mass">Mass</span>
+          <span class="f-op">&times;</span>
+          <span class="f-chip f-speed">Speed</span>
+        </div>
+        <div class="formula-row" aria-hidden="true">
+          <span class="f-op">=</span>
+          <span class="f-chip f-dmg">Damage</span>
+        </div>
+        <p class="formula-note" aria-hidden="true">that's the whole weapon</p>
+      </div>
+    </div>
+
+    <div class="bento">
+      <article class="card c-3 a-teal reveal">
+        <div class="card-media">
+          <picture><source type="image/webp" srcset="assets/opt/02_town_horde-800.webp"><img src="assets/02_town_horde.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        </div>
+        <div class="card-body">
+          <h3>Physics is the combat</h3>
+          <p>Dash, jump, slam from the air, bounce off gummy heads, grind candy-cane rails and bowl strikes through the horde.</p>
+        </div>
+      </article>
+      <article class="card c-3 a-yellow reveal">
+        <div class="card-media">
+          <picture><source type="image/webp" srcset="assets/opt/07_levelup-800.webp"><img src="assets/07_levelup.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        </div>
+        <div class="card-body">
+          <h3>Builds that break the game</h3>
+          <p>Level up and pick from wrapped candy-bar cards: Toppings that fire on impacts, slams and bounces, and Flavors that stack.</p>
+        </div>
+      </article>
+
+      <article class="card card-worlds c-6 a-pink reveal">
+        <div class="card-body">
+          <h3>Three worlds, getting darker</h3>
+          <p>Candy Town at dusk, the Gumdrop Woods at night and the Sugar Crash Factory in red light.</p>
+        </div>
+        <ol class="worlds">
+          <li class="world">
+            <picture><source type="image/webp" srcset="assets/opt/trailer_poster-800.webp"><img src="assets/trailer_poster.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+            <span class="world-n" aria-hidden="true">1</span>
+            <span class="world-label"><span class="world-name">Candy Town</span> <span class="world-mood">at dusk</span></span>
+          </li>
+          <li class="world">
+            <picture><source type="image/webp" srcset="assets/opt/03_woods-800.webp"><img src="assets/03_woods.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+            <span class="world-n" aria-hidden="true">2</span>
+            <span class="world-label"><span class="world-name">Gumdrop Woods</span> <span class="world-mood">at night</span></span>
+          </li>
+          <li class="world">
+            <picture><source type="image/webp" srcset="assets/opt/04_factory-800.webp"><img src="assets/04_factory.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+            <span class="world-n" aria-hidden="true">3</span>
+            <span class="world-label"><span class="world-name">Sugar Crash Factory</span> <span class="world-mood">in red light</span></span>
+          </li>
+        </ol>
+      </article>
+
+      <article class="card c-3 a-red reveal">
+        <div class="card-media">
+          <picture><source type="image/webp" srcset="assets/opt/09_boss_title-800.webp"><img src="assets/09_boss_title.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        </div>
+        <div class="card-body">
+          <h3>Bosses</h3>
+          <p>The Peppermint Dragon, the Sour Wyrm and the Candy Queen, plus guardians like the Caramel Crusher and the Bubblegum Bully.</p>
+        </div>
+      </article>
+      <article class="card c-3 a-yellow reveal">
+        <div class="card-media">
+          <picture><source type="image/webp" srcset="assets/opt/01_town_smash-800.webp"><img src="assets/01_town_smash.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        </div>
+        <div class="card-body">
+          <h3>Everything breaks</h3>
+          <p>Buildings, trees, seal towers and landmarks fall apart in pieces.</p>
+        </div>
+      </article>
+      <article class="card card-specs c-6 a-teal reveal">
+        <div class="card-body">
+          <h3>Made for Windows</h3>
+          <ul class="checks">
+            <li>Full controller support</li>
+            <li>Rebindable keys</li>
+            <li>Three colour-blind modes</li>
+            <li>Screen-shake and hit-flash controls</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="sec" id="screens" aria-labelledby="h-screens">
+  <div class="wrap">
+    <header class="center reveal">
+      <p class="eyebrow">have a look</p>
+      <h2 id="h-screens">Screenshots</h2>
+    </header>
+    <ul class="shots" id="gallery">
+      <li class="shot reveal"><a href="assets/01_town_smash.jpg" data-full="assets/opt/01_town_smash-1600.webp">
+        <picture><source type="image/webp" srcset="assets/opt/01_town_smash-800.webp 800w, assets/opt/01_town_smash-1600.webp 1600w" sizes="(min-width:900px) 66vw, 100vw"><img src="assets/01_town_smash.jpg" alt="A full-speed smash through the gummy horde in Candy Town" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        <span class="shot-cap" aria-hidden="true">A full-speed smash through the gummy horde in Candy Town</span><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a></li>
+      <li class="shot reveal"><a href="assets/05_dragon_charge.jpg" data-full="assets/opt/05_dragon_charge-1600.webp">
+        <picture><source type="image/webp" srcset="assets/opt/05_dragon_charge-800.webp 800w, assets/opt/05_dragon_charge-1600.webp 1600w" sizes="(min-width:900px) 33vw, 50vw"><img src="assets/05_dragon_charge.jpg" alt="The Peppermint Dragon charging down the street at the ball" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        <span class="shot-cap" aria-hidden="true">The Peppermint Dragon charging down the street at the ball</span><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a></li>
+      <li class="shot reveal"><a href="assets/04_factory.jpg" data-full="assets/opt/04_factory-1600.webp">
+        <picture><source type="image/webp" srcset="assets/opt/04_factory-800.webp 800w, assets/opt/04_factory-1600.webp 1600w" sizes="(min-width:900px) 33vw, 50vw"><img src="assets/04_factory.jpg" alt="The Sugar Crash Factory in red light" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        <span class="shot-cap" aria-hidden="true">The Sugar Crash Factory in red light</span><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a></li>
+      <li class="shot reveal"><a href="assets/03_woods.jpg" data-full="assets/opt/03_woods-1600.webp">
+        <picture><source type="image/webp" srcset="assets/opt/03_woods-800.webp 800w, assets/opt/03_woods-1600.webp 1600w" sizes="(min-width:900px) 33vw, 50vw"><img src="assets/03_woods.jpg" alt="The Gumdrop Woods at night" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        <span class="shot-cap" aria-hidden="true">The Gumdrop Woods at night</span><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a></li>
+      <li class="shot reveal"><a href="assets/02_town_horde.jpg" data-full="assets/opt/02_town_horde-1600.webp">
+        <picture><source type="image/webp" srcset="assets/opt/02_town_horde-800.webp 800w, assets/opt/02_town_horde-1600.webp 1600w" sizes="(min-width:900px) 33vw, 50vw"><img src="assets/02_town_horde.jpg" alt="Late in the first world, the horde closing in" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        <span class="shot-cap" aria-hidden="true">Late in the first world, the horde closing in</span><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a></li>
+      <li class="shot reveal"><a href="assets/06_boss.jpg" data-full="assets/opt/06_boss-1600.webp">
+        <picture><source type="image/webp" srcset="assets/opt/06_boss-800.webp 800w, assets/opt/06_boss-1600.webp 1600w" sizes="(min-width:900px) 33vw, 50vw"><img src="assets/06_boss.jpg" alt="The Peppermint Dragon's coil and a candy burst" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        <span class="shot-cap" aria-hidden="true">The Peppermint Dragon's coil and a candy burst</span><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a></li>
+      <li class="shot reveal"><a href="assets/07_levelup.jpg" data-full="assets/opt/07_levelup-1600.webp">
+        <picture><source type="image/webp" srcset="assets/opt/07_levelup-800.webp 800w, assets/opt/07_levelup-1600.webp 1600w" sizes="50vw"><img src="assets/07_levelup.jpg" alt="The level-up cards" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        <span class="shot-cap" aria-hidden="true">The level-up cards</span><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a></li>
+      <li class="shot reveal"><a href="assets/09_boss_title.jpg" data-full="assets/opt/09_boss_title-1600.webp">
+        <picture><source type="image/webp" srcset="assets/opt/09_boss_title-800.webp 800w, assets/opt/09_boss_title-1600.webp 1600w" sizes="(min-width:900px) 50vw, 100vw"><img src="assets/09_boss_title.jpg" alt="The Peppermint Dragon arrives" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        <span class="shot-cap" aria-hidden="true">The Peppermint Dragon arrives</span><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a></li>
+    </ul>
+    <p class="shots-hint reveal">open any shot to see it full size</p>
+  </div>
+</section>
+
+<section class="sec ai" id="made-with-ai" aria-labelledby="h-ai">
+  <div class="wrap">
+    <div class="ai-panel reveal">
+      <p class="eyebrow">said up front</p>
+      <h2 id="h-ai">Made with AI</h2>
+      <p class="lead">Sugargeddon was <strong>made fully with AI</strong>, with Bennett Studios as creative director. It was not hand-coded. We say so up front, and the same disclosure will appear on the Steam page.</p>
+    </div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="sec sec-alt" id="press" aria-labelledby="h-press">
+  <div class="wrap">
+    <div class="press-grid">
+      <div class="reveal">
+        <p class="eyebrow">for press and creators</p>
+        <h2 id="h-press">Press kit</h2>
+        <p class="lead">Logo, key art, capsules, nine screenshots and a fact sheet in one download.</p>
+        <ul class="inside" aria-label="In the press kit">
+          <li>Logo</li><li>Key art</li><li>Capsules</li><li>Nine screenshots</li><li>Fact sheet</li>
+        </ul>
+        <div class="dl-row">
+          <a class="btn btn-primary btn-stack" href="assets/sugargeddon_press_kit.zip" download>Download press kit<span class="meta">ZIP &middot; 31 MB</span></a>
+          <a class="btn btn-teal btn-stack" href="assets/trailer.mp4" download>Download trailer<span class="meta">MP4 &middot; 15 MB</span></a>
+        </div>
+      </div>
+      <div class="facts reveal">
+        <h3>Fact sheet</h3>
+        <dl>
+          <div><dt>Game</dt><dd>Sugargeddon</dd></div>
+          <div><dt>Genre</dt><dd>3D physics survivors-like</dd></div>
+          <div><dt>Platform</dt><dd>Windows (PC), via Steam</dd></div>
+          <div><dt>Developer and publisher</dt><dd>Bennett Studios</dd></div>
+          <div><dt>Release date and price</dt><dd>Not announced</dd></div>
+          <div><dt>Demo</dt><dd>None</dd></div>
+          <div><dt>Made with</dt><dd>AI, Bennett Studios as creative director</dd></div>
+          <div><dt>Follow</dt><dd><a href="https://x.com/sugargeddon">X</a><a href="https://bsky.app/profile/sugargeddon.bsky.social">Bluesky</a><a href="https://www.youtube.com/@sugargeddon">YouTube</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="sec follow" id="steam" aria-labelledby="h-steam">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="badge" aria-hidden="true">
+        <picture><source type="image/webp" srcset="assets/opt/icon-320.webp"><img src="assets/icon.jpg" alt="" width="320" height="320" loading="lazy" decoding="async"></picture>
+      </div>
+      <p class="eyebrow">windows only</p>
+      <h2 id="h-steam">Coming to Steam</h2>
+      <p class="lead" data-steam-text>The Steam page is not live yet. Until it is, follow Sugargeddon here.</p>
+      <p class="steam-slot"><span class="btn btn-soon" data-steam>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/></svg>
+        Steam page coming soon</span></p>
+      <ul class="socials" aria-label="Sugargeddon on social media">
+        <li><a class="social" href="https://x.com/sugargeddon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a></li>
+        <li><a class="social" href="https://bsky.app/profile/sugargeddon.bsky.social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.479 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg>Bluesky</a></li>
+        <li><a class="social" href="https://www.youtube.com/@sugargeddon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="stripe" aria-hidden="true"></div>
+<footer class="footer">
+  <div class="wrap">
+    <a class="footer-logo" href="#top" aria-label="Sugargeddon, back to top">
+      <picture><source type="image/webp" srcset="assets/opt/logo-480.webp"><img src="assets/logo_transparent.png" alt="" width="480" height="170" loading="lazy" decoding="async"></picture>
+    </a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#trailer">Trailer</a></li>
+        <li><a href="#about">The game</a></li>
+        <li><a href="#screens">Screenshots</a></li>
+        <li><a href="#press">Press kit</a></li>
+        <li><a href="https://x.com/sugargeddon">X</a></li>
+        <li><a href="https://bsky.app/profile/sugargeddon.bsky.social">Bluesky</a></li>
+        <li><a href="https://www.youtube.com/@sugargeddon">YouTube</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 Bennett Studios. Sugargeddon is made with AI. Windows only, coming to Steam.</p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <div class="lb-bar">
+    <span class="lb-count" id="lb-count" aria-hidden="true">1 / 8</span>
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close screenshot viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" width="1600" height="900" draggable="false"></div>
+  <div class="lb-foot" id="lb-foot">
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="lb-cap" id="lb-cap" aria-hidden="true"></p>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p class="sr" id="lb-status" role="status" aria-live="polite"></p>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     STEAM LINK: THE ONE LINE TO EDIT WHEN THE STEAM PAGE IS LIVE.
+     Paste the store URL between the quotes, e.g.
+       var STEAM_URL = 'https://store.steampowered.com/app/0000000/Sugargeddon/';
+     Leave it empty to keep the "Steam page coming soon" state.
+     ===================================================================== */
+  var STEAM_URL = '';
+
+  var STEAM_LIVE_LABEL = 'Wishlist on Steam';
+  var STEAM_LIVE_TEXT = 'The Steam page is live. Wishlist Sugargeddon there, and follow along here.';
+
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  try {
+
+  /* ---------- Steam state ---------- */
+  if (STEAM_URL) {
+    $$('[data-steam]').forEach(function (el) {
+      var a = document.createElement('a');
+      a.href = STEAM_URL;
+      a.rel = 'noopener';
+      a.className = el.classList.contains('nav-steam') ? 'nav-steam' : 'btn btn-primary';
+      a.textContent = STEAM_LIVE_LABEL;
+      el.replaceWith(a);
+    });
+    var st = $('[data-steam-text]');
+    if (st) st.textContent = STEAM_LIVE_TEXT;
+    var tc = $('[data-trailer-cta]');
+    if (tc) { tc.classList.remove('btn-primary'); tc.classList.add('btn-teal'); }
+  }
+
+  /* ---------- nav: solid on scroll, mobile menu, current section ---------- */
+  var nav = $('#nav'), toggle = $('#nav-toggle'), menu = $('#nav-menu');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var setMenu = function (open, returnFocus) {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (!open && returnFocus) toggle.focus();
+  };
+  toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false, true); });
+  window.matchMedia('(min-width: 860px)').addEventListener('change', function () { setMenu(false); });
+
+  var links = {};
+  $$('#nav-menu ul a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var a = links[en.target.id];
+        if (!a) return;
+        if (en.isIntersecting) {
+          Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+          a.setAttribute('aria-current', 'location');
+        } else {
+          a.removeAttribute('aria-current');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+  }
+
+  /* ---------- scroll reveal ---------- */
+  var reveals = $$('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.remove('reveal'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        el.style.setProperty('--i', Math.min(n++, 5));
+        el.classList.add('in');
+        io.unobserve(el);
+        /* hand the element back to its normal styles so hover effects are not delayed */
+        setTimeout(function () { el.classList.remove('reveal', 'in'); el.style.removeProperty('--i'); }, 1400);
+      });
+    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- hero parallax (skipped for reduced motion) ---------- */
+  var art = $('.hero-art img');
+  if (art && !reduceMotion) {
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, 1000);
+        art.style.transform = 'translate3d(0,' + (y * 0.14).toFixed(1) + 'px,0) scale(1.04)';
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ---------- trailer: the 15 MB mp4 is only requested when Play is pressed ---------- */
+  var playBtn = $('#play'), frame = $('#player');
+  if (playBtn) {
+    playBtn.addEventListener('click', function () {
+      var v = document.createElement('video');
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.preload = 'auto';
+      v.poster = playBtn.querySelector('img').currentSrc || 'assets/trailer_poster.jpg';
+      v.setAttribute('aria-label', 'Sugargeddon trailer');
+      v.src = 'assets/trailer.mp4';
+      frame.appendChild(v);
+      playBtn.remove();
+      v.focus({ preventScroll: true });
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { /* autoplay refused: native controls are there */ });
+    });
+  }
+
+  /* ---------- screenshot lightbox ---------- */
+  var lb = $('#lb');
+  var shots = $$('#gallery a').map(function (a) {
+    var im = a.querySelector('img');
+    return { a: a, full: a.getAttribute('data-full'), fallback: a.getAttribute('href'), alt: im.alt };
+  });
+  if (lb && shots.length) {
+    var lbImg = $('#lb-img'), lbCap = $('#lb-cap'), lbCount = $('#lb-count'), lbStatus = $('#lb-status');
+    var lbStage = $('#lb-stage'), btnPrev = $('#lb-prev'), btnNext = $('#lb-next'), btnClose = $('#lb-close');
+    var idx = 0, opener = null, modal = typeof lb.showModal === 'function';
+
+    var preload = function (i) {
+      var s = shots[(i + shots.length) % shots.length];
+      var im = new Image(); im.src = s.full;
+    };
+    var show = function (i) {
+      idx = (i + shots.length) % shots.length;
+      var s = shots[idx];
+      lbImg.classList.remove('ready');
+      lbImg.style.transform = '';
+      lbImg.onload = function () { lbImg.classList.add('ready'); };
+      lbImg.onerror = function () { lbImg.onerror = null; lbImg.src = s.fallback; };
+      lbImg.alt = s.alt;
+      lbImg.src = s.full;
+      if (lbImg.complete && lbImg.naturalWidth) lbImg.classList.add('ready');
+      lbCap.textContent = s.alt;
+      lbCount.textContent = (idx + 1) + ' / ' + shots.length;
+      lbStatus.textContent = 'Screenshot ' + (idx + 1) + ' of ' + shots.length + ': ' + s.alt;
+      preload(idx + 1); preload(idx - 1);
+    };
+    var open = function (i, from) {
+      opener = from;
+      show(i);
+      var sbw = window.innerWidth - root.clientWidth;
+      root.classList.add('lb-open');
+      if (sbw > 0) { document.body.style.paddingRight = sbw + 'px'; nav.style.right = sbw + 'px'; }
+      if (modal) lb.showModal(); else lb.setAttribute('open', '');
+      btnNext.focus();
+    };
+    var close = function () { if (modal) lb.close(); else { lb.removeAttribute('open'); onClosed(); } };
+    var onClosed = function () {
+      root.classList.remove('lb-open');
+      document.body.style.paddingRight = ''; nav.style.right = '';
+      lbImg.removeAttribute('src');
+      if (opener) opener.focus({ preventScroll: true });
+    };
+    lb.addEventListener('close', onClosed);
+
+    shots.forEach(function (s, i) {
+      s.a.setAttribute('aria-haspopup', 'dialog');
+      s.a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; /* let people open the file in a new tab */
+        e.preventDefault();
+        open(i, s.a);
+      });
+    });
+    btnPrev.addEventListener('click', function () { show(idx - 1); });
+    btnNext.addEventListener('click', function () { show(idx + 1); });
+    btnClose.addEventListener('click', close);
+    /* click on the dark area closes; clicks on the picture, caption or buttons do not */
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb || e.target === lbStage || e.target.id === 'lb-foot' || e.target.classList.contains('lb-bar')) close();
+    });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); show(0); }
+      else if (e.key === 'End') { e.preventDefault(); show(shots.length - 1); }
+      else if (e.key === 'Escape' && !modal) { close(); }
+      else if (e.key === 'Tab') {
+        /* focus trap: cycle through the three controls only */
+        var f = [btnClose, btnPrev, btnNext];
+        var at = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(at + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    });
+    /* swipe left / right on touch screens */
+    var sx = 0, sy = 0, dx = 0, swiping = false;
+    lbStage.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; swiping = true;
+    }, { passive: true });
+    lbStage.addEventListener('touchmove', function (e) {
+      if (!swiping) return;
+      dx = e.touches[0].clientX - sx;
+      var dy = e.touches[0].clientY - sy;
+      if (Math.abs(dy) > Math.abs(dx) * 1.2 && Math.abs(dx) < 24) return;
+      lbImg.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 60).toFixed(2) + 'deg)';
+    }, { passive: true });
+    var endSwipe = function () {
+      if (!swiping) return;
+      swiping = false;
+      if (Math.abs(dx) > 56) show(idx + (dx < 0 ? 1 : -1));
+      else lbImg.style.transform = '';
+    };
+    lbStage.addEventListener('touchend', endSwipe);
+    lbStage.addEventListener('touchcancel', endSwipe);
+  }
+
+  } catch (err) {
+    /* if anything above fails, make sure no content stays hidden */
+    root.classList.remove('js');
+    if (window.console) console.error(err);
+  }
+})();
+</script>
+</body>
+</html>
